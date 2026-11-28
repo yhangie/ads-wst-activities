@@ -1,0 +1,96 @@
+/* Task 1: Reset and variables */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --brand: #0066cc;
+  --radius: 8px;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.6;
+  max-width: 70ch;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Task 2: Card */
+.card {
+  width: 320px;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  display: flex;              /* Task 3: flex column */
+  flex-direction: column;
+  min-height: 200px;          /* ensures consistent height */
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: var(--brand);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background-color 0.2s ease;
+  margin-top: auto;           /* pins button to bottom */
+}
+
+.btn:hover {
+  background-color: #004c99;
+}
+
+/* Task 3: Specificity experiment */
+#main p {
+  color: red;
+}
+
+/* Fix: Increase specificity without !important */
+#main :is(p) {
+  color: green;
+}
+/* This works because :is(p) inside #main matches with equal specificity, 
+   and since it comes later in the cascade, green wins. */
+
+/* Navbar with Flexbox */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 1rem; /* spaces links without margins */
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: var(--brand);
+}
+
+/* Gallery with Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
