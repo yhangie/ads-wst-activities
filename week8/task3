@@ -1,0 +1,20 @@
+/*
+====================================================================
+TASK 3: Security & Protection Testing Log
+====================================================================
+
+-- Test 1: Removing `exit;` from `auth.php` during a `curl` request while logged out
+   * Action: Removed `exit;` right after the `header("Location: login.php");` call, then ran:
+     `curl -i http://localhost/week8/dashboard.php`
+   * Observation: Although the HTTP response header contained `Location: login.php`, the server *still* proceeded to output the entire HTML body of the protected dashboard page beneath it. 
+   * With `exit;` restored: PHP stops execution immediately upon sending the header redirect, ensuring zero bytes of protected HTML are transmitted to an unauthenticated client. This proves `exit;` is an essential security enforcement tool rather than code tidiness.
+
+-- Test 2: Inspecting `PHPSESSID` in DevTools Before vs. After Login
+   * Observation: Before login, an initial visitor session ID was assigned. Upon successful credential validation, `session_regenerate_id(true)` triggered, assigning a completely new session ID cookie value. 
+   * Why it matters: This blocks **Session Fixation** attacks, ensuring an attacker cannot pre-plant a known session ID cookie and trick a user into logging into it.
+
+-- Test 3: Deleting `PHPSESSID` Cookie on the Dashboard and Reloading
+   * Action: Manually deleted the `PHPSESSID` cookie via DevTools -> Application while viewing the dashboard, then refreshed.
+   * Result: The page immediately rejected access and redirected back to `login.php`. 
+   * Which line caused it: The check `!isset($_SESSION['logged_in'])` inside **`auth.php`** triggered because dropping the session cookie severed the server's ability to map the request back to the active session data file.
+*/
