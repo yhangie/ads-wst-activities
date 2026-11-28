@@ -1,0 +1,27 @@
+<?php
+
+echo password_hash("student123", PASSWORD_DEFAULT);
+
+/*
+OBSERVATION:
+
+After reloading this page three times, I got three
+different hashes even though the password was always
+"student123".
+
+Example:
+
+$2y$10$wN7q5i8xj2qH0hB2MlWQzu3FJvWlSO4uA6nQHnT8vA1aR1wLqYx6K
+
+WHY?
+
+password_hash() automatically creates a random salt
+each time a password is hashed. The salt is stored
+inside the resulting hash, so the same password
+produces a different hash every time.
+
+password_verify() can still verify the password
+correctly because it reads the salt information
+stored in the hash.
+*/
+?>
